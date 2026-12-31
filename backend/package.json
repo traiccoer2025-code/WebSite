@@ -1,0 +1,22 @@
+{
+    "name": "traic-backend",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch --env-file=.env server.js",
+        "start": "node --env-file-if-exists=.env server.js",
+        "migrate": "node --env-file=.env scripts/migrate.mjs",
+        "mailtest": "node --env-file=.env scripts/mailtest.mjs",
+        "coordinator": "node --env-file=.env scripts/coordinator.mjs"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "dependencies": {
+        "express": "^5.1.0",
+        "jsonwebtoken": "^9.0.3",
+        "nodemailer": "^11.1.0",
+        "pg": "^8.13.3",
+        "sanitize-html": "^2.19.0"
+    }
+}

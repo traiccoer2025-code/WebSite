@@ -1,0 +1,1 @@
+ALTER TABLE members ADD COLUMN IF NOT EXISTS timeline text, ADD COLUMN IF NOT EXISTS ends_on date;
