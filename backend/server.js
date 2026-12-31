@@ -9,6 +9,18 @@ import { actions, stateFor, activityPage, graduate, fail, ADMINS } from './src/a
 
 const app = express();
 app.disable('x-powered-by');
+
+// Other websites allowed to call this API from a browser, comma separated in .env.
+const allowed = new Set((process.env.CORS_ORIGINS || '').split(',').map(o => o.trim().replace(/\/+$/, '')).filter(Boolean));
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  res.vary('Origin');
+  if (allowed.has(origin)) {
+    res.set({ 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true' });
+    if (req.method === 'OPTIONS') return res.set({ 'Access-Control-Allow-Methods': 'GET,POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' }).sendStatus(204);
+  }
+  next();
+});
 app.use(express.json({ limit: '5mb' }));
 const mailed = new Map();
 const attempts = new Map();
